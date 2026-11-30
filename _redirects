@@ -1,0 +1,10 @@
+# Old engoitoi.co.tz (WordPress) addresses -> new pages
+/experiences/      /experiences  301
+/packages          /experiences  301
+/packages/         /experiences  301
+/planyourtrip      /#plan        301
+/planyourtrip/     /#plan        301
+/privacy-policy    /privacy      301
+/privacy-policy/   /privacy      301
+/home              /             301
+/home/             /             301
