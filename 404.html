@@ -586,12 +586,12 @@ footer{background:var(--ink);color:var(--bone);padding:clamp(70px,10vh,110px) va
 /* v5.3: lion hero photo, text stays centred (Theo: fine over the lion) */
 .hero-pic img{object-position:50% 40%}
 .par-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-/* finale: text low so the balloons stay clear */
+/* finale: text low so the elephant and balloons stay clear */
 .finale{place-items:end center}
 .finale-in{padding-bottom:clamp(56px,9vh,110px)}
 .finale h2{font-size:clamp(38px,4.6vw,74px);max-width:20ch;line-height:1.04;margin:14px 0 16px}
 .finale::after{background:linear-gradient(180deg,rgba(14,14,24,.12) 0%,rgba(14,14,24,0) 35%,rgba(14,14,24,.35) 60%,rgba(14,14,24,.72) 100%)}
-@media (max-width:700px){.finale h2{max-width:13ch}.finale .par-img{object-position:42% 35%!important}}
+@media (max-width:700px){.finale h2{max-width:13ch}.finale .par-img{object-position:22% 60%!important}}
 /* services: stack items in one grid cell so the box grows to the longest text (original wording is longer) */
 .svc-text{display:grid}
 .svc-item{position:relative;inset:auto;grid-area:1/1}
@@ -710,6 +710,32 @@ footer{background:var(--ink);color:var(--bone);padding:clamp(70px,10vh,110px) va
 .brief-cta p{font-family:var(--serif);font-size:21px;line-height:1.35;max-width:32ch;color:var(--ink)}
 .brief-cta .btn{color:var(--ink);border-color:var(--ink)}
 .brief-cta .btn:hover{background:var(--ink);color:var(--bone);border-color:var(--ink)}
+
+/* ===== 30 Nov changes: stronger calls to action, destination "why go", shorter form ===== */
+.nav .nav-cta{background:var(--ochre);color:var(--ink);border:1px solid var(--ochre);padding:15px 28px;font-size:12.5px;font-weight:600;box-shadow:0 6px 22px rgba(0,0,0,.18)}
+.nav .nav-cta:hover{background:var(--bone);border-color:var(--bone);color:var(--ink)}
+.site-head.solid .nav .nav-cta:hover{background:var(--ink);border-color:var(--ink);color:var(--bone)}
+.hero-cta{margin-top:30px;padding:20px 36px;font-size:13px;font-weight:600;letter-spacing:.22em;box-shadow:0 10px 34px rgba(0,0,0,.28);opacity:0;transform:translateY(14px);transition:opacity 1s 2.9s,transform 1.2s var(--out) 2.9s,background .4s,color .4s}
+.hero.ready .hero-cta{opacity:1;transform:none}
+.hero-cta:hover{background:var(--bone);color:var(--ink)}
+@media (max-width:960px){
+  .nav .nav-cta{display:inline-flex;padding:11px 16px;font-size:10.5px;letter-spacing:.18em;box-shadow:none;margin-right:6px}
+  .nav{gap:0}
+  .hero-cta{margin-top:24px;padding:18px 30px;font-size:12px}
+}
+@media (max-width:380px){.nav .nav-cta{padding:10px 12px;letter-spacing:.12em}}
+.menu-open .nav .nav-cta{opacity:0;pointer-events:none}
+.dest-desc{max-width:620px;min-height:5.6em}
+.dest-desc .dd{display:block;font-family:var(--serif);font-size:clamp(20px,1.6vw,23px);line-height:1.35;color:var(--ink)}
+.dest-desc .dw{display:block;margin-top:10px;font-size:16px;line-height:1.6;color:#4B4338}
+.dest-desc .dw b{display:block;font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;font-weight:600;color:var(--earth);margin-bottom:4px}
+.dest-slide.on{cursor:pointer}
+.field label .opt{text-transform:none;letter-spacing:.04em}
+.field input::placeholder{color:rgba(21,18,14,.4)}
+@keyframes destFlash{0%{background:rgba(196,122,46,.22)}100%{background:transparent}}
+.field input.flash{animation:destFlash 1.6s ease-out}
+@media (min-width:961px) and (max-height:1000px){.hero .scroll-cue{display:none}}
+@media (max-width:700px){.finale .par-img{object-position:16% 50%!important}}
 </style>
 </head>
 <body>
@@ -719,9 +745,8 @@ footer{background:var(--ink);color:var(--bone);padding:clamp(70px,10vh,110px) va
   <nav class="nav" aria-label="Main">
     <a href="/index.html#explore">About</a>
     <a href="/index.html#destinations">Destinations</a>
-    <a href="/index.html#experience">Services</a>
     <a href="/experiences.html">Experiences</a>
-    <a class="btn btn-line" href="/index.html#plan">Plan your trip</a>
+    <a class="btn btn-solid nav-cta" href="/index.html#plan">Plan your trip</a>
   </nav>
   <button class="menu-btn" aria-label="Open menu" aria-expanded="false"><i></i><i></i></button>
 </header>
@@ -729,7 +754,6 @@ footer{background:var(--ink);color:var(--bone);padding:clamp(70px,10vh,110px) va
   <a href="/index.html">Home</a>
   <a href="/index.html#explore">About</a>
   <a href="/index.html#destinations">Destinations</a>
-  <a href="/index.html#experience">Services</a>
   <a href="/experiences.html">Experiences</a>
   <a href="/index.html#plan">Plan your trip</a>
   <p>info@engoitoi.co.tz · +255 688 212 324</p>
@@ -756,12 +780,12 @@ footer{background:var(--ink);color:var(--bone);padding:clamp(70px,10vh,110px) va
 <footer>
   <div class="foot-brand"><svg class="mark" viewBox="0 0 214.5 255.2" aria-hidden="true"><path d="M3.0 3.0L41.4 48.0M35.1 3.1L58.3 42.1M211.5 3.3L179.9 41.3M61.8 3.3L76.2 42.0M85.5 3.3L92.2 41.9M107.5 3.6L107.5 41.8M129.4 3.5L122.9 40.9M152.3 3.4L138.9 41.0M178.8 3.1L157.7 41.1M41.8 71.7L3.7 40.2M42.0 89.5L3.4 67.9M42.2 104.2L3.6 89.6M42.2 115.8L3.8 109.5M109.1 127.3L3.9 127.3M42.2 139.2L3.7 145.7M42.1 151.8L3.6 165.8M42.1 165.9L3.4 187.6M42.2 183.1L3.4 214.8M41.8 206.8L3.4 252.0M58.0 213.7L36.5 251.9M76.4 213.4L62.6 252.0M92.5 213.5L86.2 251.8M107.2 213.6L107.2 251.8M122.8 213.5L129.5 252.0M139.1 213.6L153.7 252.2M157.2 213.6L180.1 252.2M179.5 213.5L210.8 250.7" fill="none" stroke="currentColor" stroke-width="4.13" stroke-linecap="round"/></svg><svg class="word" viewBox="0 0 420 88" aria-hidden="true"><path d="M149.25 78.26L142.25 78.20L140.00 77.93L136.00 76.95L133.25 76.01L128.75 73.96L125.25 71.91L122.71 70.00L120.24 67.75L118.25 65.50L116.12 62.50L115.02 60.50L114.04 58.25L113.13 55.25L112.22 48.75L112.12 45.00L112.34 42.25L113.02 37.75L114.05 34.00L117.03 27.25L120.25 22.26L122.25 19.87L125.25 16.87L128.25 14.37L132.25 11.71L137.00 9.48L140.75 8.43L144.50 7.99L147.75 7.95L152.75 8.42L156.50 9.35L159.50 10.39L163.50 12.30L166.75 14.29L169.40 16.25L169.56 17.25L167.37 19.50L166.50 19.88L162.75 16.15L160.50 14.41L158.57 13.25L154.50 11.39L149.50 10.17L144.50 9.91L140.00 10.39L136.50 11.41L132.50 13.39L128.50 16.47L126.25 18.72L123.25 22.67L121.11 26.25L119.06 31.75L118.09 36.25L117.74 43.25L117.93 47.25L119.07 53.50L121.08 59.00L124.25 64.42L128.00 68.88L132.54 72.75L136.50 75.01L139.25 76.06L141.75 76.69L144.50 77.05L147.75 77.06L153.00 76.08L157.97 74.00L162.63 71.00L165.50 68.55L167.87 66.00L169.53 63.50L170.63 61.25L171.56 57.25L171.72 45.25L171.25 44.11L169.88 43.50L169.78 43.25L170.38 43.00L172.75 42.79L174.25 43.12L174.64 44.00L174.69 46.50L174.73 76.50L174.50 77.31L174.25 77.29L172.50 74.36L171.42 73.25L169.75 72.25L167.25 71.85L164.25 72.48L162.50 73.30L158.25 75.93L155.75 77.02L152.75 77.86L149.25 78.26ZM50.50 79.54L50.00 79.71L49.00 79.49L10.50 79.68L9.50 79.57L8.99 79.25L9.60 78.00L9.79 77.00L9.80 10.75L9.50 9.60L8.24 8.75L8.25 8.49L9.50 8.17L50.00 8.13L50.69 8.50L50.92 10.50L50.50 12.68L50.25 12.66L50.00 12.00L49.53 9.75L49.25 9.41L48.75 9.30L15.75 9.30L15.00 9.54L14.65 10.00L14.45 12.25L14.41 42.00L14.75 42.88L16.00 43.31L41.25 43.23L42.00 43.44L42.75 42.89L43.50 41.29L43.75 41.39L43.99 42.00L44.09 43.75L43.99 46.00L43.75 46.71L43.50 46.74L42.73 45.00L42.00 44.31L41.25 44.52L15.75 44.45L15.00 44.76L14.64 45.25L14.46 46.25L14.41 77.00L14.60 77.75L15.25 78.39L16.00 78.53L49.00 78.58L49.69 77.75L50.00 75.86L50.25 75.29L50.50 75.28L50.80 76.00L50.92 78.00L50.81 79.00L50.50 79.54ZM103.50 79.52L100.25 79.67L99.50 79.36L99.00 78.76L66.65 20.25L61.50 11.34L61.14 11.75L61.06 12.50L61.07 77.00L61.27 78.00L62.09 79.00L61.75 79.39L60.75 79.64L59.75 79.58L59.23 79.25L59.84 77.00L59.88 10.50L59.50 9.35L58.25 8.93L57.99 8.75L58.04 8.50L59.25 8.14L64.00 8.16L64.75 8.61L99.73 71.25L101.25 74.34L101.75 73.94L101.91 72.75L101.89 10.75L101.50 9.34L100.02 8.75L100.02 8.50L101.25 8.15L103.50 8.14L105.27 8.50L105.23 8.75L103.50 9.49L103.09 10.75L103.09 77.00L103.25 77.75L104.19 79.00L104.12 79.25L103.50 79.52ZM215.00 79.52L212.50 79.57L207.50 79.22L202.00 77.92L198.50 76.56L195.04 74.75L189.81 71.00L187.25 68.58L185.00 66.03L183.15 63.50L181.14 60.00L179.00 54.86L178.00 51.01L177.54 47.00L177.39 44.00L177.54 41.00L178.06 36.50L179.05 32.75L180.10 30.00L182.15 26.00L185.25 21.56L188.25 18.24L190.25 16.44L196.00 12.50L201.64 10.00L208.50 8.42L212.50 8.20L216.50 8.30L222.50 9.40L227.75 11.25L230.18 12.50L234.50 15.34L237.64 18.00L239.75 20.19L242.72 24.00L244.52 27.00L246.58 31.50L247.62 34.75L248.67 40.75L248.64 47.50L247.74 52.75L246.75 55.98L245.72 58.50L243.73 62.25L239.65 67.75L237.00 70.42L234.00 72.86L228.79 76.00L224.50 77.78L220.98 78.75L215.00 79.52ZM261.00 79.55L256.25 79.63L255.50 79.29L255.37 79.00L256.00 77.00L255.99 10.75L255.71 9.50L254.59 8.50L255.25 8.20L261.00 8.17L262.20 8.50L261.09 9.50L260.79 10.75L260.79 77.00L261.51 79.25L261.00 79.55ZM298.75 79.52L294.50 79.67L293.64 79.50L293.20 79.00L293.87 77.00L293.86 10.75L293.63 9.75L293.00 9.29L270.00 9.36L269.25 9.78L268.52 12.50L268.25 12.56L267.90 9.75L268.07 8.75L268.50 8.27L321.50 8.13L323.00 8.21L323.65 8.75L323.86 10.50L323.50 12.49L323.25 12.46L322.50 9.80L322.00 9.42L321.25 9.31L299.75 9.30L299.00 9.66L298.69 10.25L298.56 77.00L299.26 79.00L298.75 79.52ZM364.00 79.50L361.50 79.58L356.00 79.10L351.25 77.96L349.00 77.14L346.00 75.77L342.75 73.87L340.25 72.13L337.28 69.50L333.00 64.54L331.08 61.50L329.09 57.50L328.09 54.75L327.06 50.75L326.62 45.50L326.98 37.75L328.12 33.00L329.11 30.25L331.12 26.25L333.25 23.00L335.48 20.25L338.25 17.42L340.54 15.50L344.00 13.15L347.25 11.42L351.00 9.94L354.38 9.00L360.25 8.23L367.25 8.48L371.50 9.34L374.50 10.30L377.00 11.34L380.75 13.36L383.47 15.25L386.50 17.78L389.61 21.00L391.50 23.50L394.67 29.00L396.67 34.50L397.83 41.25L397.77 47.50L396.61 53.75L395.68 56.50L393.71 60.75L390.75 65.34L389.02 67.50L384.25 72.00L381.75 73.83L378.01 76.00L373.75 77.75L369.75 78.88L364.00 79.50ZM410.00 79.51L405.50 79.65L404.94 79.50L404.53 79.00L405.13 77.00L405.11 10.75L404.75 9.43L403.70 8.50L405.00 8.14L410.50 8.17L411.36 8.50L411.39 8.75L410.25 9.33L409.86 10.75L409.86 77.00L410.41 79.00L410.00 79.51ZM218.97 77.50L223.25 76.65L224.75 76.15L227.75 74.84L230.50 73.27L234.77 69.75L236.56 67.75L238.75 64.58L240.58 61.25L241.73 58.50L242.75 55.08L243.45 50.50L243.62 45.25L242.72 38.25L240.71 32.00L237.55 26.00L233.50 20.83L228.50 16.32L223.75 13.30L218.75 11.27L215.59 10.50L213.25 10.21L208.50 10.13L206.00 10.35L202.25 11.25L199.50 12.27L195.86 14.25L194.25 15.38L190.00 19.35L186.24 24.75L184.20 29.25L183.16 32.75L182.39 38.25L182.30 42.50L183.13 49.50L185.14 55.75L188.00 61.29L190.20 64.50L192.00 66.65L196.66 71.00L199.25 72.88L203.00 74.95L208.25 76.86L214.25 77.67L218.97 77.50ZM367.93 77.50L371.75 76.81L375.50 75.55L378.25 74.14L381.07 72.25L384.75 68.82L386.58 66.50L388.69 63.25L390.68 59.00L391.72 55.75L392.54 51.00L392.74 44.75L391.79 38.00L390.72 34.25L389.60 31.50L387.57 27.50L385.50 24.29L381.08 19.25L376.50 15.47L372.84 13.25L370.75 12.28L365.50 10.68L363.00 10.26L360.25 10.12L355.00 10.39L351.25 11.27L348.75 12.21L344.50 14.56L342.31 16.25L339.75 18.67L338.17 20.50L336.13 23.50L334.03 27.50L333.07 30.00L332.00 34.00L331.44 42.00L332.11 48.75L333.24 53.00L336.19 59.75L340.25 65.64L344.25 69.72L347.00 71.88L350.00 73.85L354.75 76.03L358.00 77.02L362.00 77.57L367.93 77.50Z" fill="currentColor" fill-rule="evenodd"/></svg><p>Explore · Experience · Evolve</p></div>
   <div class="foot-cols">
-    <div><h5>Explore</h5><a href="/index.html#explore">About us</a><a href="/index.html#destinations">Destinations</a><a href="/index.html#experience">Services</a><a href="/index.html#packages">Packages</a><a href="/experiences.html">Experiences</a><a href="/index.html#plan">Plan your trip</a></div>
-    <div><h5>Contact</h5><a href="mailto:info@engoitoi.co.tz">info@engoitoi.co.tz</a><a href="https://wa.me/255688212324" target="_blank" rel="noopener">WhatsApp +255 688 212 324</a><a href="/index.html#plan">Moshi, Kilimanjaro, Tanzania</a></div>
+    <div><h5>Explore</h5><a href="/index.html#explore">About us</a><a href="/index.html#destinations">Destinations</a><a href="/index.html#packages">Packages</a><a href="/experiences.html">Experiences</a><a href="/index.html#plan">Plan your trip</a></div>
+    <div><h5>Contact</h5><a href="mailto:info@engoitoi.co.tz">info@engoitoi.co.tz</a><a href="https://wa.me/255688212324" target="_blank" rel="noopener">WhatsApp +255 688 212 324</a><a href="/index.html#plan">Arusha, Tanzania</a></div>
     <div><h5>Follow</h5><a href="https://www.instagram.com/engoitoi_tours/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/profile.php?id=61557893798060" target="_blank" rel="noopener">Facebook</a><a href="https://wa.me/255688212324" target="_blank" rel="noopener">WhatsApp</a></div>
   </div>
   <div class="foot-base">
-    <span>© 2026 Engoitoi Tours. All rights reserved.</span>
+    <span>© 2026 Engoitoi Ltd. All rights reserved.</span>
     <span><a href="/privacy.html">Privacy policy</a><a href="/terms.html">Booking terms</a><a href="https://www.imaradigital.digital" target="_blank" rel="noopener">Website by Imara Digital</a></span>
   </div>
 </footer>
@@ -920,7 +944,7 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitNames);
     gl.textContent = slides[(cur - 1 + n) % n].dataset.name;
     gr.textContent = slides[(cur + 1) % n].dataset.name;
     desc.style.opacity = 0;
-    setTimeout(function(){ desc.textContent = slides[cur].dataset.desc; desc.style.opacity = 1; }, 220);
+    setTimeout(function(){ desc.innerHTML = '<span class="dd">' + slides[cur].dataset.desc + '</span><span class="dw"><b>Why go</b>' + slides[cur].dataset.why + '</span>'; desc.style.opacity = 1; }, 220);
     count.textContent = pad(cur + 1);
   }
   $(".dest .prev").addEventListener("click", function(){ go(cur - 1); });
@@ -930,7 +954,8 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitNames);
     if (e.key === "ArrowLeft") go(cur - 1);
   });
   slides.forEach(function(s, k){ s.addEventListener("click", function(){
-    if (moved || k === cur) return;
+    if (moved) return;
+    if (k === cur){ pickDest(s.dataset.name); var p = $("#plan"); if (p) p.scrollIntoView({behavior: reduce ? "auto" : "smooth"}); return; }
     go(offs[k] < 0 ? cur - 1 : cur + 1);
   }); });
   var sx = 0, dx = 0, down = false;
@@ -1093,13 +1118,14 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitNames);
 })();
 
 /* ---------- enquire buttons prefill the form ---------- */
-function prefillTrip(name){
-  var i = $("#f-int"), m = $("#f-msg");
-  if (!i || !m) return false;
-  i.value = "One of your packages";
-  if (!m.value) m.value = "I'm interested in: " + name + ".";
+function pickDest(name){
+  var d = $("#f-dest");
+  if (!d) return false;
+  d.value = name;
+  d.classList.remove("flash"); void d.offsetWidth; d.classList.add("flash");
   return true;
 }
+function prefillTrip(name){ return pickDest(name); }
 $$("[data-trip]").forEach(function(a){
   a.addEventListener("click", function(){
     /* on the Experiences page the form lives on the home page: carry the package name across */
@@ -1109,8 +1135,8 @@ $$("[data-trip]").forEach(function(a){
 try { var carried = sessionStorage.getItem("eg-trip"); if (carried && prefillTrip(carried)) sessionStorage.removeItem("eg-trip"); } catch(e){}
 var dl = $(".dest-link[href='#plan']");
 if (dl) dl.addEventListener("click", function(){
-  var s = $(".dest-slide.on"), m = $("#f-msg");
-  if (s && !m.value) m.value = "I'd love to visit " + s.dataset.name + ".";
+  var s = $(".dest-slide.on");
+  if (s) pickDest(s.dataset.name);
 });
 $$("[data-todo]").forEach(function(a){
   if (a.getAttribute("href") === "#") a.addEventListener("click", function(e){ e.preventDefault(); });
@@ -1173,45 +1199,38 @@ if (form) form.addEventListener("submit", function(e){
   var f = form.elements, btn = form.querySelector('button[type="submit"]');
   if (f._honey && f._honey.value) return;
   if (!f.name.value.trim()){ f.name.focus(); note.textContent = "Please add your name."; return; }
-  if (!f.phone.value.trim() && !f.email.value.trim()){ f.phone.focus(); note.textContent = "Please add a phone number or an email so we can reply."; return; }
-  if (f.email.value.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.value.trim())){ f.email.focus(); note.textContent = "Please check your email address."; return; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.value.trim())){ f.email.focus(); note.textContent = "Please add a valid email so we can reply."; return; }
   var d = {
-    name: f.name.value.trim().slice(0, 80), surname: f.surname.value.trim().slice(0, 80),
-    phone: f.phone.value.trim().slice(0, 40), email: f.email.value.trim().slice(0, 120),
-    country: f.country.value.trim().slice(0, 60), interest: f.interest.value,
-    adults: f.adults.value || "0", children: f.children.value || "0",
-    arrive: nice(f.checkin.value), leave: nice(f.checkout.value), message: f.message.value.trim().slice(0, 3000)
+    name: f.name.value.trim().slice(0, 80), email: f.email.value.trim().slice(0, 120),
+    dest: f.destination.value.trim().slice(0, 120), budget: f.budget.value,
+    arrive: nice(f.checkin.value), leave: nice(f.checkout.value)
   };
-  var full = d.name + (d.surname ? " " + d.surname : "");
+  var full = d.name;
   var lines = [
     "Hello Engoitoi, I'd like to plan a trip.",
     "Name: " + full,
-    d.country ? "Country: " + d.country : "",
-    "Interested in: " + d.interest,
-    "Travelers: " + d.adults + " adults, " + d.children + " children",
+    d.dest ? "Where: " + d.dest : "",
     d.arrive ? "Dates: " + d.arrive + (d.leave ? " to " + d.leave : "") : "",
-    d.phone ? "Phone: " + d.phone : "",
-    d.email ? "Email: " + d.email : "",
-    d.message ? "\n" + d.message : ""
+    d.budget ? "Budget per person: " + d.budget : "",
+    "Email: " + d.email
   ].filter(Boolean);
   function waBtn(sent){
     var l = lines.slice(); if (sent) l[0] = "Hello Engoitoi, I've just sent an enquiry through your website.";
-    return '<a class="btn btn-wa" href="' + esc(waHref(l)) + '" target="_blank" rel="noopener">' + WA_SVG + 'Send on WhatsApp</a>';
+    return '<a class="btn btn-wa" href="' + esc(waHref(l)) + '" target="_blank" rel="noopener">' + WA_SVG + 'Message us on WhatsApp</a>';
   }
   var payload = {
-    "name": full, "email": d.email, "Phone": d.phone, "Country": d.country, "Interested in": d.interest,
-    "Adults": d.adults, "Children": d.children, "Arrive": d.arrive, "Leave": d.leave, "Message": d.message,
+    "name": full, "email": d.email, "Where": d.dest || "Not given", "Arrive": d.arrive, "Leave": d.leave, "Budget per person": d.budget || "Not given",
     "_subject": "New enquiry from " + full + " (engoitoi.co.tz)", "_template": "table", "_captcha": "false",
     "_autoresponse": "Thank you for contacting Engoitoi Tours. We have received your enquiry and will be in touch soon. Explore. Experience. Evolve."
   };
-  if (d.email) payload._replyto = d.email; else delete payload._autoresponse;
+  payload._replyto = d.email;
   btn.disabled = true; var label = btn.innerHTML; btn.innerHTML = "Sending…";
   note.textContent = "";
   function finish(ok){
     btn.disabled = false; btn.innerHTML = label;
     if (ok){
       done.innerHTML = '<p class="fd-title">Thank you, ' + esc(d.name.split(/\s+/)[0]) + '. Your enquiry is on its way.</p>' +
-        '<p>We\'ll reply by email' + (d.email ? '' : ' or phone') + '. Want a faster reply? Send the same details on WhatsApp with one tap.</p>' + waBtn(true);
+        '<p>We\'ll reply by email. <strong>Want a faster reply?</strong> Send us the same details on WhatsApp with one tap.</p>' + waBtn(true);
       form.reset();
       if (window.gtag) gtag("event", "preview_form_sent", {preview: "engoitoi", via: "email"});
     } else {
