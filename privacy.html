@@ -747,6 +747,68 @@ footer{background:var(--ink);color:var(--bone);padding:clamp(70px,10vh,110px) va
 @media (min-width:961px) and (max-height:1000px){.hero .scroll-cue{display:none}}
 @media (max-width:700px){.finale .par-img{object-position:16% 50%!important}}
 </style>
+<!-- analytics:start -->
+<style>
+.eg-ck{position:fixed;left:clamp(14px,2vw,28px);bottom:clamp(14px,2vw,28px);z-index:60;max-width:372px;background:#15120E;color:#F3EDE4;border-radius:16px;padding:18px 20px 16px;font:400 14.5px/1.5 "DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;box-shadow:0 18px 50px rgba(0,0,0,.3);opacity:0;transform:translateY(14px);transition:opacity .55s cubic-bezier(.2,.75,.1,1),transform .55s cubic-bezier(.2,.75,.1,1)}
+.eg-ck.on{opacity:1;transform:none}
+.eg-ck p{margin:0 0 13px}
+.eg-ck a{color:#D39B4A;text-decoration:underline;text-underline-offset:2px}
+.eg-ck .eg-b{display:flex;gap:10px}
+.eg-ck button{font:500 13px/1 "DM Sans",system-ui,sans-serif;letter-spacing:.03em;border-radius:999px;padding:11px 18px;cursor:pointer;border:1px solid rgba(243,237,228,.32);background:transparent;color:#F3EDE4}
+.eg-ck button.y{background:#D39B4A;border-color:#D39B4A;color:#15120E}
+@media (max-width:560px){.eg-ck{left:12px;right:12px;bottom:12px;max-width:none}}
+@media (prefers-reduced-motion:reduce){.eg-ck{transition:none}}
+</style>
+<script>
+(function(){
+  var ID = "G-W5N72XWCY5", KEY = "eg-analytics", REGIONS = ["AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE", "IT", "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE", "IS", "LI", "NO", "GB", "CH", "RE", "YT", "GP", "MQ", "GF"];
+  var tz = ""; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch(e){}
+  var EU = /^(Europe\/|Arctic\/|Atlantic\/(Reykjavik|Canary|Madeira|Azores|Faroe)|Asia\/(Nicosia|Famagusta)|Indian\/(Reunion|Mayotte)|America\/(Guadeloupe|Martinique|Cayenne))/.test(tz);
+  var choice = null; try { choice = localStorage.getItem(KEY); } catch(e){}
+  var loaded = false;
+  function load(){
+    if (loaded) return; loaded = true;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function(){ dataLayer.push(arguments); };
+    gtag("consent", "default", {analytics_storage: "granted", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied"});
+    if (choice !== "yes") gtag("consent", "default", {analytics_storage: "denied", region: REGIONS});
+    gtag("js", new Date());
+    gtag("config", ID);
+    var s = document.createElement("script"); s.async = true; s.src = "https://www.googletagmanager.com/gtag/js?id=" + ID;
+    document.head.appendChild(s);
+  }
+  function save(v){ choice = v; try { localStorage.setItem(KEY, v); } catch(e){} }
+  function clearGa(){
+    var host = location.hostname.replace(/^www\./, "");
+    document.cookie.split(";").forEach(function(c){
+      var n = c.split("=")[0].trim();
+      if (/^_ga/.test(n)) { document.cookie = n + "=; Max-Age=0; path=/; domain=." + host; document.cookie = n + "=; Max-Age=0; path=/"; }
+    });
+  }
+  function banner(delay){
+    if (document.querySelector(".eg-ck")) return;
+    var d = document.createElement("div");
+    d.className = "eg-ck"; d.setAttribute("role", "dialog"); d.setAttribute("aria-label", "Cookie choice");
+    d.innerHTML = '<p>We use analytics cookies to see how people find and use this site. <a href="/privacy#cookies">Privacy</a></p>' +
+      '<div class="eg-b"><button type="button" class="y">Accept</button><button type="button" class="n">No thanks</button></div>';
+    document.body.appendChild(d);
+    setTimeout(function(){ d.classList.add("on"); }, delay || 30);
+    function close(){ d.classList.remove("on"); setTimeout(function(){ if (d.parentNode) d.parentNode.removeChild(d); }, 600); }
+    d.querySelector(".y").onclick = function(){ save("yes"); close(); if (loaded) gtag("consent", "update", {analytics_storage: "granted"}); else load(); };
+    d.querySelector(".n").onclick = function(){ save("no"); close(); if (loaded) gtag("consent", "update", {analytics_storage: "denied"}); clearGa(); };
+  }
+  if (choice === "yes" || (!EU && choice !== "no")) load();
+  document.addEventListener("click", function(e){
+    var a = e.target.closest && e.target.closest("[data-cookie-settings]");
+    if (a) { e.preventDefault(); banner(); }
+  });
+  if (EU && !choice) {
+    var go = function(){ banner(1600); };
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
+  }
+})();
+</script>
+<!-- analytics:end -->
 </head>
 <body>
 
@@ -822,7 +884,7 @@ footer{background:var(--ink);color:var(--bone);padding:clamp(70px,10vh,110px) va
 <li><strong>Email:</strong> <a href="mailto:info@engoitoi.co.tz">info@engoitoi.co.tz</a></li>
 <li><strong>WhatsApp:</strong> <a href="https://wa.me/255688212324" target="_blank" rel="noopener">+255 688 212 324</a></li>
 <li><strong>Location:</strong> Arusha, Tanzania</li>
-</ul></section><section id="cookies" class="legal-sec"><h2><span class="n">07</span>Cookies</h2><p>If you visit our website, we may use basic cookies to improve your experience. You can disable cookies in your browser.</p></section>
+</ul></section><section id="cookies" class="legal-sec"><h2><span class="n">07</span>Cookies</h2><p>If you visit our website, we may use basic cookies to improve your experience. You can disable cookies in your browser.</p><p>We also use Google Analytics to understand how visitors find and use our website, for example which pages are viewed and roughly which country a visit comes from. It does not tell us who you are. Visitors in Europe are asked before these cookies are set, and anyone can <a href="#" data-cookie-settings>change their choice here</a>.</p></section>
     <p class="legal-end">By using our website and booking with us, you agree to this Privacy Policy.</p>
   </article>
 </section>
@@ -1285,11 +1347,11 @@ if (form) form.addEventListener("submit", function(e){
       done.innerHTML = '<p class="fd-title">Thank you, ' + esc(d.name.split(/\s+/)[0]) + '. Your enquiry is on its way.</p>' +
         '<p>We\'ll reply by email. <strong>Want a faster reply?</strong> Send us the same details on WhatsApp with one tap.</p>' + waBtn(true);
       form.reset();
-      if (window.gtag) gtag("event", "preview_form_sent", {preview: "engoitoi", via: "email"});
+      track("generate_lead", {form: "enquiry", destination: d.dest || "not given"});
     } else {
       done.innerHTML = '<p class="fd-title">We couldn\'t send your enquiry automatically.</p>' +
         '<p>Please email us at <a href="mailto:' + FORM_TO + '">' + FORM_TO + '</a>, or send the same details on WhatsApp with one tap.</p>' + waBtn(false);
-      if (window.gtag) gtag("event", "preview_form_failed", {preview: "engoitoi"});
+      track("form_error", {form: "enquiry"});
     }
     done.hidden = false;
     done.scrollIntoView({block: "nearest", behavior: reduce ? "auto" : "smooth"});
@@ -1302,10 +1364,16 @@ if (form) form.addEventListener("submit", function(e){
   } catch(err){ finish(false); }
 });
 
-/* ---------- preview analytics ---------- */
+/* ---------- analytics events (only sent when Google Analytics is running and the visitor allows it) ---------- */
+function track(name, params){ try { if (window.gtag) window.gtag("event", name, params || {}); } catch(err){} }
 document.addEventListener("click", function(e){
-  var a = e.target.closest && e.target.closest("a, button");
-  if (a && window.gtag) gtag("event", "preview_click", {preview: "engoitoi", button: (a.textContent || a.getAttribute("aria-label") || "").trim().slice(0, 40)});
+  var a = e.target.closest && e.target.closest("a[href]"); if (!a) return;
+  var h = a.getAttribute("href") || "", sec = a.closest("section[id]");
+  var p = {button: (a.textContent || a.getAttribute("aria-label") || "").replace(/\s+/g, " ").trim().slice(0, 40),
+           section: sec ? sec.id : (a.closest("footer") ? "footer" : a.closest(".fab") ? "floating" : a.closest(".site-head, .overlay") ? "menu" : "page")};
+  if (/wa\.me\/|whatsapp\.com\//i.test(h)) track("whatsapp_click", p);
+  else if (/^mailto:/i.test(h)) track("email_click", p);
+  else if (/^tel:/i.test(h)) track("phone_click", p);
 });
 })();
 
